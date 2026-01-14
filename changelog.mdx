@@ -1,0 +1,116 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Midhun Gk.
+---
+
+## Recent Updates
+
+Stay informed about all changes to Midhun Gk. You receive automatic notifications for major releases, and check this page regularly for detailed release notes.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documentation spaces, allowing multiple users to edit simultaneously.
+- Introduced customizable themes with support for your brand color `{`#3B82F6`}`.
+
+## Improvements
+
+- Enhanced search functionality with fuzzy matching and syntax highlighting for code blocks.
+- Optimized performance for large documentation sites, reducing load times by `>40%`.
+
+## Bug Fixes
+
+- Fixed parsing errors in nested MDX components.
+- Resolved issues with special character escaping in prose content.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated Mermaid diagram support using standard code blocks (no JSX component needed).
+- Added `<Update>` component for changelog entries with tags and version tracking.
+
+## Bug Fixes
+
+- Corrected frontmatter YAML parsing for descriptions with special characters.
+- Fixed heading hierarchy enforcement, ensuring no H1 usage in body content.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Removed legacy `<Mermaid>` JSX component; use fenced code blocks only.
+
+## New Features
+
+- Full MDX component library including `<Steps>`, `<Tabs>`, `<Callout>`, and more.
+- API endpoints at `https://api.example.com` for programmatic documentation management.
+
+## Initial Setup
+
+- Core documentation space creation and organization tools.
+
+</Update>
+
+## Upcoming Changes
+
+<Callout kind="info">
+  Preview of v1.3.0 (expected 2024-11-01): AI-powered content generation and advanced analytics dashboard at `https://dashboard.example.com`.
+</Callout>
+
+<Expandable title="Detailed Roadmap" default-open="false">
+
+You can contribute to the roadmap via GitHub issues. Key upcoming priorities include:
+
+- Native video embedding with `<Video>` component.
+- Expanded `<ParamField>` support for query, header, path, and body parameters.
+
+</Expandable>
+
+## Quick Access to Major Releases
+
+<Columns cols={3}>
+  <Card title="v1.2.0" icon="zap" href="#2024-10-15">
+    Collaboration and performance boosts.
+  </Card>
+  <Card title="v1.1.0" icon="code" href="#2024-09-20">
+    MDX enhancements and fixes.
+  </Card>
+  <Card title="v1.0.0" icon="rocket" href="#2024-08-10">
+    Initial release with core components.
+  </Card>
+</Columns>
+
+## Stay Updated
+
+Follow these steps to ensure you never miss an update:
+
+<Steps>
+  <Step title="Subscribe to Notifications" icon="bell">
+    Enable email alerts in your account settings at `https://dashboard.example.com/settings/notifications`.
+  </Step>
+  <Step title="Watch GitHub Repo" icon="github">
+    Visit `https://github.com/your-repo/midhun-gk` and click Watch.
+  </Step>
+  <Step title="Check API Changes" icon="api">
+    
+````javascript
+// Poll for updates
+const response = await fetch('https://api.example.com/v1/releases', {
+  headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+});
+const updates = await response.json();
+console.log(updates);
+````
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  For custom integrations, use the releases API endpoint with your `{API_KEY}`.
+</Callout>

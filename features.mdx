@@ -1,0 +1,138 @@
+---
+title: Core Features of Midhun Gk
+description: Explore the main capabilities of Midhun Gk for building and maintaining organized documentation.
+---
+
+## Overview
+
+Midhun Gk provides powerful tools to create, organize, search, and version your documentation efficiently. You can build comprehensive knowledge bases with intuitive interfaces and advanced features tailored for teams and projects. Focus on content while the platform handles structure and discoverability.
+
+<Columns cols={2}>
+  <Card title="Page Creation & Editing" icon="edit-3" href="#page-creation">
+    Intuitive WYSIWYG editor and Markdown support for rapid content creation.
+  </Card>
+  <Card title="Document Organization" icon="folder" href="#organization">
+    Folders, hierarchies, and tags to structure your docs logically.
+  </Card>
+  <Card title="Search & Indexing" icon="search" href="#search">
+    Full-text search with instant results across all documents.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes, revert edits, and collaborate seamlessly.
+  </Card>
+</Columns>
+
+## Page Creation and Editing Tools
+
+Create new pages instantly from the dashboard or via keyboard shortcuts. The editor combines visual editing with Markdown preview, supporting embeds, images, and custom components.
+
+<Steps>
+  <Step title="Create a New Page" icon="plus">
+    Navigate to your workspace and click the `+ New Page` button.
+
+    ```
+
+    bash
+    # Or use CLI for automation
+    midhun-gk create --title "API Reference" --folder "docs/api"
+    ```
+  </Step>
+  <Step title="Edit Content" icon="edit">
+    Switch between visual and Markdown modes. Drag-and-drop images or paste links.
+  </Step>
+  <Step title="Publish" icon="upload">
+    Preview changes, then hit `Publish` to make live.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use keyboard shortcuts like `Cmd/Ctrl + K` for quick search and `Cmd/Ctrl + B` for bold text to speed up editing.
+</Callout>
+
+## Document Organization with Folders and Hierarchies
+
+Organize docs using nested folders and automatic sidebar generation. Tags provide cross-folder linking.
+
+<Tabs>
+  <Tab title="Folders" icon="folder">
+    Create hierarchies like `docs/intro.mdx` under `guides/`.
+
+    ```
+
+    text
+    workspace/
+    ├── docs/
+    │   ├── introduction.mdx
+    │   └── api/
+    │       └── endpoints.mdx
+    └── projects/
+        └── v2/
+    ```
+  </Tab>
+  <Tab title="Tags" icon="tag">
+    Add tags via frontmatter: `tags: ["api", "quickstart"]` for dynamic grouping.
+  </Tab>
+</Tabs>
+
+```mermaid
+graph TD
+    A[Workspace] --> B[Docs]
+    A --> C[Projects]
+    B --> D[Introduction]
+    B --> E[API]
+    E --> F[Endpoints]
+    C --> G[V1]
+    C --> H[V2]
+```
+
+## Search and Indexing Functionality
+
+Midhun Gk indexes all content in real-time, supporting fuzzy search, filters by folder or tag, and highlighted results.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Search via API
+  const results = await fetch('https://api.example.com/search?q=authentication', {
+    headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+  });
+  const data = await results.json();
+  console.log(data.hits); // Array of matching docs
+  ```
+  ```python
+  import requests
+  response = requests.get(
+      'https://api.example.com/search?q=authentication',
+      headers={'Authorization': f'Bearer {YOUR_API_KEY}'}
+  )
+  print(response.json()['hits'])
+  ```
+</CodeGroup>
+
+<Callout kind="info">
+  Search supports operators like `tag:api` or `folder:docs` for precise queries.
+</Callout>
+
+## Version Control for Documents
+
+Every edit creates a commit-like snapshot. View history, compare diffs, and revert with one click.
+
+<Expandable title="Advanced Versioning Workflow" default-open="false">
+  Branch docs for drafts, merge via PRs, or use API for programmatic control.
+
+  ```
+
+  bash
+  # CLI example
+  midhun-gk diff --page "introduction.mdx" --from v1.0 --to latest
+  midhun-gk revert --page "introduction.mdx" --version 5
+  ```
+</Expandable>
+
+| Feature | Description | Supported |
+|---------|-------------|-----------|
+| History View | Timeline of all changes | Yes |
+| Diff Comparison | Side-by-side edits | Yes |
+| Revert | Rollback to any version | Yes |
+| Branching | Draft without affecting live | Coming soon |
+
+Use these features to maintain clean, collaborative documentation spaces. Start by creating your first page today.

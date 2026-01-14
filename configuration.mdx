@@ -1,0 +1,160 @@
+---
+title: Configuring Your Documentation Space
+description: Customize your Midhun Gk space with settings for branding, permissions, and integrations.
+---
+
+## Overview
+
+Configure your Midhun Gk documentation space to match your branding, control access, manage document exports, and connect external tools. Access these settings from the space dashboard at `https://dashboard.example.com/spaces/{spaceId}/settings`. Start with branding for a custom look, then set permissions to manage team access.
+
+<Columns cols={2}>
+  <Card title="Branding" icon="palette" href="#branding-options">
+    Customize colors, logos, and themes.
+  </Card>
+  <Card title="Permissions" icon="shield" href="#user-permissions">
+    Control who can read, edit, or admin your docs.
+  </Card>
+  <Card title="Export/Import" icon="download" href="#export-import">
+    Backup or migrate your documentation.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#integrations">
+    Connect webhooks and third-party services.
+  </Card>
+</Columns>
+
+## Branding Options
+
+Tailor your space's appearance using the branding panel. Set primary colors, upload logos, and choose themes.
+
+<Steps>
+  <Step title="Access Branding Settings" icon="settings">
+    Navigate to Space Settings > Branding.
+  </Step>
+  <Step title="Update Primary Color">
+    Enter your brand color, such as `#3B82F6` for Midhun Gk's blue theme.
+  </Step>
+  <Step title="Upload Logo">
+    Drag and drop your logo (PNG, max 1MB).
+  </Step>
+  <Step title="Preview and Save">
+    Preview changes live, then save.
+  </Step>
+</Steps>
+
+Configure advanced themes via the config file.
+
+<CodeGroup tabs="JSON,YAML">
+  ```json
+  {
+    "theme": {
+      "primaryColor": "#3B82F6",
+      "logoUrl": "https://your-domain.com/logo.png",
+      "font": "Inter"
+    }
+  }
+  ```
+  ```yaml
+  theme:
+    primaryColor: "#3B82F6"
+    logoUrl: "https://your-domain.com/logo.png"
+    font: Inter
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+  Use HEX codes for colors. Test with light/dark mode previews.
+</Callout>
+
+## User Permissions and Access Controls
+
+Define roles to secure your space. Roles include Viewer (read-only), Editor (content changes), and Admin (full control).
+
+| Role    | Read | Edit | Delete | Manage Users |
+|---------|------|------|--------|--------------|
+| Viewer  | ✅   | ❌   | ❌     | ❌           |
+| Editor  | ✅   | ✅   | ❌     | ❌           |
+| Admin   | ✅   | ✅   | ✅     | ✅           |
+
+<ParamField path="userRole" param-type="string" required="true">
+  Assign roles via API: `viewer`, `editor`, or `admin`.
+</ParamField>
+
+<ParamField header="X-Space-ID" param-type="string" required="true">
+  Include your space ID in requests.
+</ParamField>
+
+Use Tabs to manage permissions for different user groups.
+
+<Tabs>
+  <Tab title="Team Members" icon="users">
+    Grant Editor access for collaborators.
+  </Tab>
+  <Tab title="Public Access" icon="globe">
+    Enable Viewer for external readers.
+  </Tab>
+</Tabs>
+
+## Export and Import Document Settings
+
+Export your space as ZIP or Markdown bundle. Import to migrate or backup.
+
+<Tabs>
+  <Tab title="UI Export" icon="download">
+    <Steps>
+      <Step title="Select Format">
+        Choose Markdown or HTML.
+      </Step>
+      <Step title="Export">
+        Download `space-export-{date}.zip`.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="CLI Import" icon="terminal">
+````bash
+midhun-gk export --spaceId YOUR_SPACE_ID --format md --output ./backup
+midhun-gk import --spaceId NEW_SPACE_ID --path ./backup
+````
+  </Tab>
+</Tabs>
+
+## Integrations with External Tools
+
+Connect webhooks for notifications or sync with GitHub.
+
+<ParamField body="webhookUrl" param-type="string" required="false">
+  Set `https://your-webhook-url.com/webhook` for events.
+</ParamField>
+
+<Expandable title="Advanced GitHub Sync" default-open="false">
+
+Sync docs to a repo:
+
+<CodeGroup tabs="GitHub Actions">
+  ```yaml
+  name: Sync Docs
+  on: push
+  jobs:
+    sync:
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v4
+        - run: midhun-gk sync --apiKey ${{ secrets.MIDHUN_GK_API_KEY }}
+  ```
+</CodeGroup>
+
+</Expandable>
+
+## Troubleshooting Common Issues
+
+<ExpandableGroup>
+  <Expandable title="Changes Not Applying" default-open="true">
+    Clear cache with `midhun-gk cache clear`. Verify config syntax.
+  </Expandable>
+  <Expandable title="Permission Denied">
+    Check role assignments. Admins can override via dashboard.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="info">
+  For support, visit `https://docs.example.com/help-center` or contact support@midhungk.com.
+</Callout>
